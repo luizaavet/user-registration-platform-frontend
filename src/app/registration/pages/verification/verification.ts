@@ -238,18 +238,21 @@ export class Verification implements OnInit {
 
         this.api.submitRegistration(registrationData).subscribe({
           next: (response) => {
-            this.submitting = false;
+            this.submitting = false; 
             if (response.statusCode === 201) {
               this.router.navigate(['/registration/complete', response.newRegistration.id], {
                 state: { registrationData: response.newRegistration },
               });
             } else {
-              this.error = 'Registration failed. Please try again.';
+              this.error = response.message || 'Registration failed. Please try again.';
             }
           },
-          error: (err) => {
+          error: (error) => {
             this.submitting = false;
-            this.error = 'Failed to submit registration. Please try again.';
+            this.error = error?.error?.message || 'Failed to submit registration. Please try again.';
+
+            localStorage.clear();
+            window.location.href = '/registration';
           },
         });
       });

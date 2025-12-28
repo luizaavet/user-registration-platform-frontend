@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 
-.checkbox-item input[type="checkbox"] {
+.checkbox-item input[type='checkbox'] {
   margin: 0;
 }
 
@@ -43,7 +43,7 @@
 
     .remove-language {
       padding: 0.5rem 1rem;
-      background: #dc3545;
+      background: #a903fc;
       color: white;
       border: none;
       border-radius: 4px;
@@ -52,21 +52,21 @@
       margin-bottom: 1.5rem;
 
       &:hover {
-        background: #c82333;
+        background: #a903fc;
       }
     }
   }
 
   .add-language {
     padding: 0.5rem 1rem;
-    background: #28a745;
-    color: white;
+    border: 1px solid #a903fc;
+    color: #a903fc;
     border: none;
     border-radius: 4px;
     cursor: pointer;
 
     &:hover:not(:disabled) {
-      background: #218838;
+      color: #ffffff;
     }
 
     &:disabled {
@@ -86,16 +86,16 @@
 .form-navigation .prev {
   padding: 0.5rem 1rem;
   border-radius: 4px;
-  border: 1px solid #CCCCCC;
-  background: #FFFFFF;
+  border: 1px solid #cccccc;
+  background: #ffffff;
   color: #333333;
 }
 
 .form-navigation .next {
   padding: 0.5rem 1rem;
   border-radius: 4px;
-  background: #A903FC;
-  color: #FFFFFF;
+  background: #a903fc;
+  color: #ffffff;
   border: none;
 }
 

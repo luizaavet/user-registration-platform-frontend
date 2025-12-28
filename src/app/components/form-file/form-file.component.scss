@@ -43,8 +43,8 @@
   bottom: 6px;
   right: 8px;
   font-size: 0.85rem;
-  background: #000000;
-  color: #FFFFFF;
+  border: 1px solid #A903FC;
+  color: #A903FC;
   padding: 4px 8px;
   border-radius: 4px;
 }
@@ -54,7 +54,7 @@
   top: 6px;
   right: 8px;
   font-size: 0.85rem;
-  background: #C62828;
+  background: #A903FC;
   color: #FFFFFF;
   padding: 4px 8px;
   border-radius: 4px;
@@ -63,7 +63,7 @@
 }
 
 .remove:hover {
-  background: #C62828;
+  background: #A903FC;
 }
 
 .error {

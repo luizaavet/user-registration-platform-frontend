@@ -49,7 +49,7 @@
 .step.completed .step-circle {
   background: #28a745;
   border-color: #28a745;
-  color: white;
+  color: #606060;
 }
 
 .step.completed .step-title {
@@ -57,29 +57,33 @@
 }
 
 .step.current .step-circle {
-  background: #A903FC;
-  border-color: #A903FC;
-  color: white;
+  background: #a903fc;
+  border-color: #a903fc;
+  color: #606060;
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
 }
 
 .step.current .step-title {
-  color: #FFFFFF;
+  color: #606060;
   font-weight: 600;
 }
 
 .step.accessible .step-circle {
-  border-color: #A903FC;
-  color: #A903FC;
+  border-color: #a903fc;
+  color: #a903fc;
 }
 
 .step.accessible:hover .step-circle {
-  background: #A903FC;
+  background: #a903fc;
   color: white;
 }
 
-.checkmark{
-    color: #FFFFFF;
+.step.accessible .step-circle {
+  color: white;
+}
+
+.checkmark {
+  color: #ffffff;
 }
 
 .step.disabled {
@@ -93,7 +97,7 @@
 }
 
 .step.disabled .step-title {
-  color: #ccc;
+  color: #606060;
 }
 
 @media (max-width: 768px) {
@@ -120,7 +124,7 @@
 
 .continue-btn {
   padding: 0.75rem 2rem;
-  background: #A903FC;
+  background: #a903fc;
   color: white;
   border: none;
   border-radius: 4px;
@@ -130,11 +134,11 @@
   transition: background-color 0.3s ease;
 
   &:hover {
-    background: #A903FC;
+    background: #a903fc;
   }
 
   &:disabled {
-    background: #ccc;
+    background: #cccccc;
     cursor: not-allowed;
   }
 }

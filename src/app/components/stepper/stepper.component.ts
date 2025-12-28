@@ -120,13 +120,13 @@ export class StepperComponent implements OnInit, OnDestroy {
     this.steps[0].completed = personalComplete;
     this.steps[1].completed = professionalComplete;
     this.steps[2].completed = preferencesComplete;
-    this.steps[3].completed = preferencesComplete;
+    this.steps[3].completed = false; 
     this.steps[4].completed = false;
 
     this.steps[0].accessible = true;
     this.steps[1].accessible = personalComplete;
     this.steps[2].accessible = personalComplete && professionalComplete;
     this.steps[3].accessible = personalComplete && professionalComplete && preferencesComplete;
-    this.steps[4].accessible = personalComplete && professionalComplete && preferencesComplete;
+    this.steps[4].accessible = personalComplete && professionalComplete && preferencesComplete && this.steps[3].current;
   }
 }

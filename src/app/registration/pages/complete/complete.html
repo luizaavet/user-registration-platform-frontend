@@ -87,9 +87,6 @@
       <div class="summary-item" *ngIf="registrationData.time_zone">
         <strong>Time Zone:</strong> {{ registrationData.time_zone }}
       </div>
-      <div class="summary-item" *ngIf="registrationData.languages?.length">
-        <strong>Languages:</strong> {{ getFormattedLanguages() }}
-      </div>
       <div class="summary-item" *ngIf="registrationData.newsletter_subscription?.length">
         <strong>Newsletter Subscription:</strong>
         {{ registrationData.newsletter_subscription.join(', ') }}

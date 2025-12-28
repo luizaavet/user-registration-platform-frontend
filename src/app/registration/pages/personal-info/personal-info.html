@@ -80,5 +80,7 @@
 />
 
 <div class="form-navigation">
-  <button type="button" class="next" (click)="goNext()">Next</button>
+  <button type="button" class="next" (click)="goNext()" [disabled]="!(isComplete$ | async)">
+    Next
+  </button>
 </div>

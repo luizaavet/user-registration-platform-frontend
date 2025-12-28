@@ -1,59 +1,66 @@
-# UserRegistrationPlatform
+User Registration Platform
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Frontend application for the User Registration Platform, built with Angular 20+, TypeScript 5+, and Angular Material. Implements a multi-step user registration flow with full form validation, state management, and API integration.
 
-## Development server
+Used Stack
 
-To start a local development server, run:
+	1.Angular 20+ (Standalone Components, Angular Signals)
+	2.TypeScript 5+
+	3.Angular Material 20+ (M3 Design)
+	4.NgRX Store / Signals for state management
+	5.RxJS for reactive streams
+	6.SCSS for styling
 
-```bash
-ng serve
-```
+Key Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+	Multi-Step Registration Flow
+	Personal Info, Professional, Preferences, Verification, Completion
+	Stepper navigation with linear flow and clickable completed steps
+	Form validation at field and step level
+	Async validation for email uniqueness
 
-## Code scaffolding
+State Management
+	Centralized state using NgRX Store
+	Persistent draft in localStorage
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+API Integration
 
-```bash
-ng generate component component-name
-```
+	Fetch reference data: job titles, industries, skills, career goals, timezones
+	Submit registration via backend API (POST /api/registrations)
+	Validate email via API (POST /api/validate/email)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+API Endpoints Used
+	Method	Endpoint	Purpose
+	GET	/api/reference/job-titles	
+	GET	/api/reference/industries	
+	GET	/api/reference/skills	
+	GET	/api/reference/career-goals	
+	GET	/api/reference/timezones	
+	POST	/api/validate/email	
+	POST	/api/registrations	
+	
+Setup Instructions
 
-```bash
-ng generate --help
-```
+Prerequisites
+	Node.js 20+
+	Angular CLI
 
-## Building
+Backend running locally (via Docker)
 
-To build the project run:
+Installation
+	1. Clone frontend repository
+		git clone git@github.com:luizaavet/user-registration-platform-frontend.git
+		
+	2. cd user-registration-platform-frontend
 
-```bash
-ng build
-```
+	3. npm install
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Development Server
+	Start frontend dev server
+	
+	ng serve
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+FRontend URL: http://localhost:4200
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Ensure backend is running at http://localhost:3000/api
