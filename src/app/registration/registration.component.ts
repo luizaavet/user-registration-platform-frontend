@@ -4,12 +4,11 @@ import { Router, RouterOutlet, ActivatedRoute, NavigationEnd } from '@angular/ro
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { RegistrationService } from './registration.service';
-import { StepperComponent } from '../components/stepper/stepper.component';
 
 @Component({
   selector: 'app-registration',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, StepperComponent],
+  imports: [CommonModule, RouterOutlet],
   templateUrl: './registration.component.html',
   styleUrls: ['./registration.component.scss']
 })

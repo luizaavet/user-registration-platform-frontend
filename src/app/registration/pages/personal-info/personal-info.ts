@@ -236,12 +236,10 @@ export class PersonalInfo {
   }
 
   goNext() {
-    // Check if personal info is complete before navigating
     this.store.select(Selectors.selectPersonalInfoComplete).pipe(take(1)).subscribe(isComplete => {
       if (isComplete) {
         this.router.navigate(['/registration/professional']);
       } else {
-        // Mark all fields as touched to show validation errors
         const fields = ['firstName', 'lastName', 'email', 'phone', 'dob', 'gender'];
         fields.forEach(field => this.blur(field));
       }

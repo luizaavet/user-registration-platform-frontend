@@ -147,7 +147,7 @@ export class Preferences implements OnInit, OnDestroy {
     this.timezoneLoading = true;
     this.api.getTimeZones().subscribe({
       next: (response) => {
-        this.timezones = response.data.map((item) => ({ label: item.name, value: item.id }));
+        this.timezones = response.data.map((item) => ({ label: item.name, value: item.name }));
         this.timezoneLoading = false;
       },
       error: () => {
@@ -218,15 +218,7 @@ export class Preferences implements OnInit, OnDestroy {
   }
 
   getTimezoneValue() {
-    return this.field('timezone').pipe(
-      map((timezoneName) => {
-        if (timezoneName && this.timezones.length > 0) {
-          const timezoneOption = this.timezones.find((tz) => tz.label === timezoneName);
-          return timezoneOption ? timezoneOption.value : '';
-        }
-        return '';
-      }),
-    );
+    return this.field('timezone');
   }
 
   onTimezoneChange(timezoneId: string) {
@@ -289,12 +281,12 @@ export class Preferences implements OnInit, OnDestroy {
 
   goNext() {
     this.isFormValid
+      .pipe(take(1))
       .subscribe((isValid) => {
         if (isValid) {
           this.router.navigate(['/registration/verification']);
         }
-      })
-      .unsubscribe();
+      });
   }
 
   blur(field: string) {

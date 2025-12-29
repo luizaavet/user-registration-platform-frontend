@@ -15,7 +15,6 @@ Key Features
 
 	Multi-Step Registration Flow
 	Personal Info, Professional, Preferences, Verification, Completion
-	Stepper navigation with linear flow and clickable completed steps
 	Form validation at field and step level
 	Async validation for email uniqueness
 

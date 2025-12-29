@@ -79,8 +79,8 @@ export class Professional implements OnInit {
       this.store.select(Selectors.selectField('skills')),
       this.skillsLoaded,
     ]).pipe(
-      map(([skillIds, options]) =>
-        skillIds ? options.filter((skill) => skillIds.includes(skill.id)) : [],
+      map(([skillNames, options]) =>
+        skillNames ? options.filter((skill) => skillNames.includes(skill.name)) : [],
       ),
     );
 
@@ -143,7 +143,7 @@ export class Professional implements OnInit {
           (acc, item) => {
             const category = item.category || 'Select an Industry';
             if (!acc[category]) acc[category] = [];
-            acc[category].push({ label: item.name, value: item.id });
+            acc[category].push({ label: item.name, value: item.name });
             return acc;
           },
           {} as Record<string, SelectOption[]>,
@@ -258,7 +258,7 @@ export class Professional implements OnInit {
   onSkillsChange(selectedSkills: MultiselectOption[]) {
     this.update(
       'skills',
-      selectedSkills.map((skill) => skill.id),
+      selectedSkills.map((skill) => skill.name),
     );
   }
 

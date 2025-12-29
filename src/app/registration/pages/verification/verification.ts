@@ -211,16 +211,14 @@ export class Verification implements OnInit {
           profile_avatar: personalInfo.avatar || null,
           bio: personalInfo.bio,
           current_job_title: professionalInfo.jobTitle,
-          industry: this.industries[professionalInfo.industry] || professionalInfo.industry,
+          industry: professionalInfo.industry,
           years_of_experience: professionalInfo.yearsOfExperience,
           employment_period: {
             start: professionalInfo.employmentStartDate,
             end: professionalInfo.currentlyEmployed ? null : professionalInfo.employmentEndDate,
           },
           education_level: professionalInfo.educationLevel,
-          skills: professionalInfo.skills
-            ? professionalInfo.skills.map((skillId: string) => this.skills[skillId] || skillId)
-            : [],
+          skills: professionalInfo.skills || [],
           linked_in_URL: professionalInfo.linkedinUrl,
           career_goals: preferences.careerGoals
             ? preferences.careerGoals.map((goalId: string) => this.getCareerGoalName(goalId))
@@ -229,7 +227,7 @@ export class Verification implements OnInit {
             ? preferences.companySize.map((sizeId: string) => this.mapCompanySize(sizeId))
             : [],
           availability_date: preferences.availabilityDate,
-          time_zone: this.timezones[preferences.timezone] || preferences.timezone,
+          time_zone: preferences.timezone,
           languages: this.languages,
           newsletter_subscription: this.newsletterSubscription,
           is_terms_accepted: this.termsAccepted,
